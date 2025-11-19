@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review Kuliner - JavaScript</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        input, button { margin: 5px; padding: 8px; }
+        ul { list-style-type: none; padding: 0; }
+        li { background: #f4f4f4; margin: 5px 0; padding: 10px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Program Review Kuliner (JavaScript)</h1>
+    
+    <h2>Tambah Review</h2>
+    <input type="text" id="nama" placeholder="Nama makanan/restoran">
+    <input type="number" id="rating" placeholder="Rating (1-5)" min="1" max="5">
+    <input type="text" id="komentar" placeholder="Komentar">
+    <button onclick="tambahReview()">Tambah Review</button>
+    
+    <h2>Lihat Semua Review</h2>
+    <button onclick="lihatReviews()">Lihat Reviews</button>
+    <ul id="reviewList"></ul>
+    
+    <h2>Cari Review</h2>
+    <input type="text" id="cariNama" placeholder="Cari berdasarkan nama">
+    <button onclick="cariReview()">Cari</button>
+    <ul id="cariList"></ul>
+    
+    <h2>Hapus Review</h2>
+    <input type="number" id="hapusIndex" placeholder="Indeks review (mulai dari 0)">
+    <button onclick="hapusReview()">Hapus</button>
+    
+    <script>
+        let reviews = []; // Array untuk menyimpan review
+        
+        function tambahReview() {
+            const nama = document.getElementById('nama').value;
+            const rating = parseInt(document.getElementById('rating').value);
+            const komentar = document.getElementById('komentar').value;
+            
+            if (nama && rating >= 1 && rating <= 5 && komentar) {
+                reviews.push({ nama, rating, komentar });
+                alert('Review berhasil ditambahkan!');
+                // Clear input
+                document.getElementById('nama').value = '';
+                document.getElementById('rating').value = '';
+                document.getElementById('komentar').value = '';
+            } else {
+                alert('Pastikan semua field diisi dengan benar (rating 1-5).');
+            }
+        }
+        
+        function lihatReviews() {
+            const list = document.getElementById('reviewList');
+            list.innerHTML = '';
+            if (reviews.length === 0) {
+                list.innerHTML = '<li>Belum ada review.</li>';
+                return;
+            }
+            reviews.forEach((review, index) => {
+                const li = document.createElement('li');
+                li.textContent = `${index}. ${review.nama} - Rating: ${review.rating}/5 - Komentar: ${review.komentar}`;
+                list.appendChild(li);
+            });
+        }
+        
+        function cariReview() {
+            const cariNama = document.getElementById('cariNama').value.toLowerCase();
+            const list = document.getElementById('cariList');
+            list.innerHTML = '';
+            const hasil = reviews.filter(review => review.nama.toLowerCase().includes(cariNama));
+            if (hasil.length === 0) {
+                list.innerHTML = '<li>Tidak ditemukan review dengan nama tersebut.</li>';
+                return;
+            }
+            hasil.forEach(review => {
+                const li = document.createElement('li');
+                li.textContent = `${review.nama} - Rating: ${review.rating}/5 - Komentar: ${review.komentar}`;
+                list.appendChild(li);
+            });
+        }
+        
+        function hapusReview() {
+            const index = parseInt(document.getElementById('hapusIndex').value);
+            if (index >= 0 && index < reviews.length) {
+                reviews.splice(index, 1);
+                alert('Review berhasil dihapus!');
+                lihatReviews(); // Refresh list
+            } else {
+                alert('Indeks tidak valid.');
+            }
+        }
+    </script>
+</body>
+</html>
